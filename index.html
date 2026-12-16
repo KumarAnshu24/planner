@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Planner 2027</title>
+  <meta name="theme-color" content="#07080d">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- shared SVG gradients -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="gRed" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#ff5a5f"/><stop offset="1" stop-color="#d4121f"/>
+      </linearGradient>
+      <linearGradient id="gBlue" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#6b9bff"/><stop offset="1" stop-color="#1f4fe0"/>
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <div class="webs" aria-hidden="true"><div class="web web-tr"></div><div class="web web-bl"></div></div>
+
+  <header class="top">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">
+        <svg viewBox="0 0 32 32"><ellipse cx="16" cy="18.5" rx="3" ry="4.6" fill="currentColor"/><circle cx="16" cy="11.8" r="2.3" fill="currentColor"/><path d="M14.2 15.2 9.5 11.2 8 6M17.8 15.2l4.7-4 1.5-5.2M13.4 17.4 7.5 16.2 4 12.5M18.6 17.4l5.9-1.2 3.5-3.7M13.4 19.8 8.3 22.5 5.6 27M18.6 19.8l5.1 2.7 2.7 4.5M14.2 22.4l-3.6 3.8-.9 3.8M17.8 22.4l3.6 3.8.9 3.8" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      <span class="brand-name"><b id="brandName">My</b> planner</span>
+    </div>
+    <nav class="tabs" role="tablist" aria-label="Sections">
+      <button class="tab-btn" data-act="tab" data-tab="today" role="tab">Today</button>
+      <button class="tab-btn" data-act="tab" data-tab="week" role="tab">Week</button>
+      <button class="tab-btn" data-act="tab" data-tab="year" role="tab">2027</button>
+      <button class="tab-btn" data-act="tab" data-tab="notes" role="tab">Notes</button>
+      <button class="tab-btn" data-act="tab" data-tab="me" role="tab">Me</button>
+    </nav>
+    <div class="hdr-right">
+      <button class="sync-badge" id="syncBadge" data-act="tab" data-tab="me" hidden></button>
+      <div class="hdr-date" id="hdrDate"></div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="tab" id="tab-today"></section>
+    <section class="tab" id="tab-week"></section>
+    <section class="tab" id="tab-year"></section>
+    <section class="tab" id="tab-notes"></section>
+    <section class="tab" id="tab-me"></section>
+  </main>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="js/config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/app.js"></script>
+  <script src="js/sync.js"></script>
+</body>
+</html>
